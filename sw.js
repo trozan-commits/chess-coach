@@ -1,5 +1,5 @@
 // Offline support: serve from cache instantly, refresh the cache in the background.
-const CACHE = 'chesscoach-v1';
+const CACHE = 'chesscoach-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'board.js', 'coach.js', 'engine.js', 'review.js',
   'manifest.webmanifest', 'icon.svg', 'vendor/chess.js', 'vendor/stockfish-19-lite-single.js', 'vendor/stockfish-19-lite-single.wasm'];
 

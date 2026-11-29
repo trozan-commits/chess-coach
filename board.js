@@ -24,7 +24,8 @@ export function createBoard(el, onTap) {
   svg.innerHTML = '<defs><marker id="ah" viewBox="0 0 4 4" refX="2" refY="2" markerWidth="2.4" markerHeight="2.4" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="currentColor"/></marker></defs>';
   el.appendChild(svg);
 
-  function render({ fen, flipped = false, selected = null, targets = [], last = null, arrow = null }) {
+  // focus: a move to spotlight (hint or best move) — its from/to squares glow.
+  function render({ fen, flipped = false, selected = null, targets = [], last = null, arrow = null, focus = null }) {
     const g = new Chess(fen);
     const rows = g.board(); // rows[0] = rank 8
     const checkSq = g.inCheck() ? rows.flat().find((p) => p && p.type === 'k' && p.color === g.turn()).square : null;
@@ -41,7 +42,9 @@ export function createBoard(el, onTap) {
       if (targets.includes(sq)) b.classList.add(p ? 'cap' : 'tgt');
       if (last && (sq === last.slice(0, 2) || sq === last.slice(2, 4))) b.classList.add('last');
       if (sq === checkSq) b.classList.add('check');
-      b.textContent = p ? GLYPH[p.type] + '︎' : '';
+      if (focus && sq === focus.slice(0, 2)) b.classList.add('focus-from');
+      if (focus && sq === focus.slice(2, 4)) b.classList.add('focus-to');
+      b.innerHTML = `<span class="coord">${sq}</span>${p ? `<span class="pc">${GLYPH[p.type]}︎</span>` : ''}`;
       b.setAttribute('aria-label', p ? `${sq} ${p.color === 'w' ? 'white' : 'black'} ${NAMES[p.type]}` : sq);
     }
     svg.querySelectorAll('line').forEach((l) => l.remove());

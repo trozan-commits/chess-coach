@@ -2,7 +2,8 @@
 
 A chess trainer for the commute. You play an AI at any strength from 400 to 2000, and Stockfish judges your moves.
 
-- **Coach mode:** every move gets a label (Best, Good, Inaccuracy, Mistake or Blunder), the engine's best move as a green arrow, and a plain-English reason. After a mistake you can undo and retry. The Hint button gives you the idea, never the move. Coach mode is untimed.
+- **Coach mode:** every move gets a label (Best, Good, Inaccuracy, Mistake or Blunder), the engine's best move as a green arrow, and a plain-English reason. After a mistake you can undo and retry. The Hint button lights up the best move in emerald (the piece and where it goes) and says why. Coach mode is untimed.
+- **On the board:** every square shows its name (e4, f3…) in the corner. Tap a piece and gold dots show where it can go.
 - **Solo mode:** no help during the game. Untimed, 10 min or 5+3. At the end you get your accuracy, a count of each label, a graph of the game, your 3 worst moves and one thing to work on.
 - **Today's lesson** on the home screen comes from the mistake you made most in your last 5 games.
 - Games save automatically after every move and can be resumed. It works offline once loaded (it's a PWA).

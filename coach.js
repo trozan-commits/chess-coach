@@ -5,7 +5,7 @@ import { Chess } from './vendor/chess.js';
 export const MATE = 10000;
 const CLAMP = 1000; // so +900 -> +600 in a won game isn't called a mistake
 const FINDABLE_MATE = 3; // missing mate-in-8 isn't a beginner's blunder; mate-in-1..3 is
-const NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+export const NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const VALUE = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
 export const BLUNDER_CHECK = 'Before every move: 1) What does their last move threaten? 2) Is any of my pieces undefended? 3) What checks, captures and threats do I have?';
