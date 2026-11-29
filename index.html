@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1f24">
+  <title>Chess Coach</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="home">
+    <h1>Chess Coach</h1>
+    <div class="card" id="lesson"></div>
+    <button id="resume" class="primary" hidden>Resume</button>
+    <div class="card setup">
+      <h2>New game</h2>
+      <fieldset class="modes">
+        <legend>Mode</legend>
+        <label><input type="radio" name="mode" value="coach" checked><span><b>Coach</b> Explains every move</span></label>
+        <label><input type="radio" name="mode" value="solo"><span><b>Solo</b> Play alone, review at the end</span></label>
+      </fieldset>
+      <label class="row">AI strength <output id="eloOut">1000</output>
+        <input id="elo" type="range" min="400" max="2000" step="50" value="1000" aria-label="AI ELO">
+      </label>
+      <label class="row">Play as
+        <select id="color"><option value="w">White</option><option value="b">Black</option><option value="random">Random</option></select>
+      </label>
+      <label class="row" id="tcRow" hidden>Time control
+        <select id="tc"><option value="untimed">Untimed</option><option value="10+0">10 min</option><option value="5+3">5 + 3</option></select>
+      </label>
+      <button id="start" class="primary">Start game</button>
+    </div>
+    <h2>Past games</h2>
+    <div id="history"></div>
+    <p class="muted small">Engine: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a> (GPL-3.0, see vendor/STOCKFISH-LICENSE-GPL3.txt). Rules: chess.js.</p>
+  </main>
+
+  <main id="play" hidden>
+    <div class="bar">
+      <button id="back" aria-label="Back to home">← Home</button>
+      <span id="status" aria-live="polite"></span>
+    </div>
+    <div id="clocks" class="clocks"><span id="clockAi"></span><span id="clockMe"></span></div>
+    <div id="board"></div>
+    <progress id="progress" hidden></progress>
+    <div id="feedback" class="card" aria-live="polite"></div>
+    <div id="decide" class="actions" hidden>
+      <button id="retry" class="primary">Undo &amp; retry</button>
+      <button id="continue">Continue</button>
+    </div>
+    <div class="actions">
+      <button id="hintBtn">Hint</button>
+      <button id="resign">Resign</button>
+    </div>
+    <p id="moves" class="moves"></p>
+  </main>
+
+  <main id="summary" hidden>
+    <div id="summaryBody"></div>
+    <div class="actions"><button id="summaryHome" class="primary">Home</button><button id="copyPgn">Copy PGN</button></div>
+  </main>
+
+  <dialog id="promo">
+    <p>Promote to:</p>
+    <div class="actions">
+      <button value="q">♛&#xFE0E; Queen</button><button value="r">♜&#xFE0E; Rook</button>
+      <button value="b">♝&#xFE0E; Bishop</button><button value="n">♞&#xFE0E; Knight</button>
+    </div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
